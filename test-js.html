@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Test</title>
+</head>
+<body>
+    <h1>JavaScript Test</h1>
+    <button id="testBtn">Click Me</button>
+    <div id="result"></div>
+    
+    <script>
+        // Test if JavaScript works at all
+        console.log('JavaScript is working!');
+        
+        document.getElementById('testBtn').onclick = function() {
+            document.getElementById('result').innerHTML = 'JavaScript works!';
+            console.log('Button clicked successfully');
+        };
+        
+        // Test if we can load the main script
+        console.log('Attempting to load script.js...');
+        
+        // Check if script.js has any syntax errors
+        fetch('script.js')
+            .then(response => response.text())
+            .then(text => {
+                console.log('script.js loaded successfully, length:', text.length);
+                console.log('First 100 characters:', text.substring(0, 100));
+            })
+            .catch(error => {
+                console.error('Error loading script.js:', error);
+            });
+    </script>
+</body>
+</html>
